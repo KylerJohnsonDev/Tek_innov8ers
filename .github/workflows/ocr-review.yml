@@ -34,3 +34,10 @@ jobs:
           llm_extra_body: '{}'
           background: ${{ github.event.pull_request.title }}
           incremental: 'true'
+
+      # The review step hides provider errors; this prints them in the log.
+      - name: Diagnose LLM connection
+        if: failure()
+        env:
+          OCR_LLM_TOKEN: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: ocr llm test

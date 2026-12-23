@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {
+      "path": "**/*",
+      "merge_system_rule": true,
+      "rule": "Also perform a security review of the change. Look for: SQL or command injection (including Prisma $queryRawUnsafe and $executeRawUnsafe); cross-site scripting (including dangerouslySetInnerHTML with unsanitized input); broken access control and IDOR (every Server Action, route handler and page must check the session and that the record belongs to the current user); missing input validation; hardcoded secrets; unsafe redirects; and sensitive data exposed to the client or logs. For each security finding, state the severity, how it could be exploited, and how to fix it."
+    }
+  ]
+}

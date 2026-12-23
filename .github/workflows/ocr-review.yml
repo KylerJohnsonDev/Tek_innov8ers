@@ -1,0 +1,34 @@
+name: OpenCodeReview
+
+on:
+  # Runs for PRs that target these branches. Add main once this is merged there.
+  pull_request:
+    branches: [ci/ocr-review]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ocr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Fork PRs get no secrets and a read-only token, so skip them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
+        with:
+          ocr_version: '1.15.1'
+          llm_url: https://api.anthropic.com/v1/messages
+          llm_auth_token: ${{ secrets.ANTHROPIC_API_KEY }}
+          llm_model: claude-sonnet-5-6
+          llm_use_anthropic: 'true'
+          # The action's default body disables thinking; send no override.
+          llm_extra_body: '{}'
+          background: ${{ github.event.pull_request.title }}
+          incremental: 'true'

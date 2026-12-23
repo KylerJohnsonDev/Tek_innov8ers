@@ -26,6 +26,8 @@ jobs:
           ocr_version: '1.15.1'
           llm_url: https://api.anthropic.com/v1/messages
           llm_auth_token: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Anthropic API keys go in x-api-key; OCR defaults to a Bearer header.
+          llm_auth_header: x-api-key
           llm_model: claude-sonnet-5-6
           llm_use_anthropic: 'true'
           # The action's default body disables thinking; send no override.
